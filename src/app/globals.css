@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Two colours carry meaning: indigo is what the job needs, magenta is overkill. */
+@theme inline {
+  --color-paper: #f1f3fb;
+  --color-card: #ffffff;
+  --color-ink: #1c1a37;
+  --color-muted: #5a5878;
+  --color-line: #d5d8ea;
+  --color-need: #3f3bcb;
+  --color-waste: #c81e6a;
+  --color-waste-soft: #fbe4ee;
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-need);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .shell {
+    width: min(100% - 2.5rem, 64rem);
+    margin-inline: auto;
+  }
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-need);
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .button-primary {
+    background: var(--color-need);
+    color: white;
+  }
+  .button-quiet {
+    background: transparent;
+    color: var(--color-need);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid #8a89a8;
+    border-radius: 0.5rem;
+    background: white;
+    padding: 0.5rem 0.7rem;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-waste);
+  }
+}
+
+/* The bill shrinks once, when the report opens. */
+@keyframes shrink {
+  from {
+    transform: scaleX(0);
+  }
+}
+.bar {
+  transform-origin: left;
+  animation: shrink 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}
