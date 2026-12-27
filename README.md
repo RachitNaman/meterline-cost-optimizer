@@ -2,7 +2,7 @@
 
 Overkill tells you whether your LLM is too big for the job. An engineering lead describes what they run, and gets back what it should cost, which model would do, and a source for every number. It is a free tool for Meterline, a fictional company that sells discounted LLM API capacity.
 
-**Live site:** TODO: add URL after deploying
+**Live site:** https://meterline-cost-optimizer-five.vercel.app/
 **Demo video:** TODO: add link
 
 | Describe it | Check what we understood | See the bill shrink |
