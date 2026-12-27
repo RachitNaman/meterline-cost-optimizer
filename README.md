@@ -31,7 +31,7 @@ npm run dev
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test`. See [TESTS.md](TESTS.md).
 
-**Deploy on Vercel:** import the repo, add the variables above, and run `npm run db:setup` once against the production database. The live deployment uses a Neon Postgres database provisioned through the Vercel Marketplace, which sets `DATABASE_URL` and the related Postgres variables.
+**Deploy on Vercel:** import the repo, add the variables above, and run `npm run db:setup` once against the production database. The live deployment uses a Neon Postgres database provisioned through the Vercel Marketplace, which sets `DATABASE_URL` and the related Postgres variables. Email needs a verified sending domain in Resend; until one is verified, Resend only delivers to the account owner's own address.
 
 ## Decisions
 
